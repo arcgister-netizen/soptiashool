@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="https://img5.pic.in.th/file/secure-sv1/logo-app.jpeg">
+  <title>ระบบบันทึกสมัครเรียนโรงเรียนสบเตี๊ยะปลอดภัย</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        * {
+            font-family: 'Kanit', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fef2f2 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 40px -10px rgba(168, 85, 247, 0.15), 0 4px 20px -5px rgba(244, 114, 182, 0.1);
+        }
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
+        }
+        .section-title {
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .checkbox-custom:checked {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .toast {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg">
+  <div class="min-h-full flex flex-col"><!-- Header -->
+   <header class="bg-white/80 backdrop-blur-sm shadow-lg sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-center gap-4"><img src="https://img5.pic.in.th/file/secure-sv1/logo-app.jpeg" alt="Logo โรงเรียนสบเตี๊ยะ" class="w-16 h-16 rounded-full object-cover shadow-md border-2 border-purple-200" loading="lazy" onerror="this.src=''; this.alt='Logo'; this.style.display='none';">
+      <div class="text-center">
+       <h1 id="header-title" class="text-xl md:text-2xl font-bold section-title">ระบบบันทึกสมัครเรียนโรงเรียนสบเตี๊ยะปลอดภัย</h1>
+       <p class="text-sm text-purple-600 font-medium">Soptia Safety School 3S</p>
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="flex-1 py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+     <form id="registrationForm" class="space-y-6"><!-- Section 1: Course Selection -->
+      <div class="bg-white rounded-2xl p-6 card-shadow animate-fade">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">
+         1
+        </div>
+        <h2 class="text-lg font-semibold text-gray-800">เลือกหลักสูตร</h2>
+       </div>
+       <div class="space-y-4"><!-- Children Courses -->
+        <div class="bg-purple-50 rounded-xl p-4">
+         <h3 class="font-medium text-purple-700 mb-3 flex items-center gap-2"><span class="text-xl">👶</span> หลักสูตรสำหรับเด็ก</h3>
+         <div class="space-y-2"><label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-purple-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรป้องกันการจมน้ำและว่ายน้ำเพื่อเอาชีวิตรอด" class="mt-1 w-4 h-4 text-purple-600" data-type="child" required> <span class="text-gray-700">🏊 หลักสูตรป้องกันการจมน้ำและว่ายน้ำเพื่อเอาชีวิตรอด</span> </label> <label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-purple-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรการสร้างพื้นที่ปลอดภัยสำหรับเด็กแรกเกิดถึงสองปี" class="mt-1 w-4 h-4 text-purple-600" data-type="child"> <span class="text-gray-700">👶 หลักสูตรการสร้างพื้นที่ปลอดภัยสำหรับเด็กแรกเกิดถึงสองปี</span> </label>
+         </div>
+        </div><!-- Adult Courses -->
+        <div class="bg-pink-50 rounded-xl p-4">
+         <h3 class="font-medium text-pink-700 mb-3 flex items-center gap-2"><span class="text-xl">👨‍💼</span> หลักสูตรสำหรับผู้ใหญ่</h3>
+         <div class="space-y-2"><label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-pink-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรการป้องกันการพลัดตกหกล้ม" class="mt-1 w-4 h-4 text-pink-600" data-type="elderly"> <span class="text-gray-700">🧓 หลักสูตรการป้องกันการพลัดตกหกล้ม</span> </label> <label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-pink-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรการปฏิบัติตนเบื้องต้นเมื่อเกิดสาธารณภัย" class="mt-1 w-4 h-4 text-pink-600" data-type="adult"> <span class="text-gray-700">🚨 หลักสูตรการปฏิบัติตนเบื้องต้นเมื่อเกิดสาธารณภัย</span> </label> <label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-pink-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรการเอาชีวิตรอดภัยบนท้องถนน" class="mt-1 w-4 h-4 text-pink-600" data-type="adult"> <span class="text-gray-700">🚗 หลักสูตรการเอาชีวิตรอดภัยบนท้องถนน</span> </label> <label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-pink-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรการปฐมพยาบาลและการช่วยชีวิตเบื้องต้น" class="mt-1 w-4 h-4 text-pink-600" data-type="adult"> <span class="text-gray-700">🏥 หลักสูตรการปฐมพยาบาลและการช่วยชีวิตเบื้องต้น</span> </label> <label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-pink-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรป้องกันอุบัติภัยบนท้องถนน" class="mt-1 w-4 h-4 text-pink-600" data-type="adult"> <span class="text-gray-700">🛣️ หลักสูตรป้องกันอุบัติภัยบนท้องถนน</span> </label> <label class="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-pink-100 transition-colors"> <input type="radio" name="course" value="หลักสูตรป้องกันและบรรเทาสาธารณภัย" class="mt-1 w-4 h-4 text-pink-600" data-type="adult"> <span class="text-gray-700">🔥 หลักสูตรป้องกันและบรรเทาสาธารณภัย</span> </label>
+         </div>
+        </div>
+       </div>
+      </div><!-- Section 2: Personal Information -->
+      <div class="bg-white rounded-2xl p-6 card-shadow animate-fade">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">
+         2
+        </div>
+        <h2 class="text-lg font-semibold text-gray-800">ข้อมูลผู้สมัคร</h2>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-2">👤 ชื่อ - สกุล (ผู้สมัคร) <span class="text-red-500">*</span></label> <input type="text" name="fullName" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="กรอกชื่อ-นามสกุล">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">📅 วันเกิด <span class="text-red-500">*</span></label> <input type="number" name="birthDay" min="1" max="31" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="วัน">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">📅 เดือนเกิด <span class="text-red-500">*</span></label> <select name="birthMonth" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all bg-white"> <option value="">เลือกเดือน</option> <option value="มกราคม">มกราคม</option> <option value="กุมภาพันธ์">กุมภาพันธ์</option> <option value="มีนาคม">มีนาคม</option> <option value="เมษายน">เมษายน</option> <option value="พฤษภาคม">พฤษภาคม</option> <option value="มิถุนายน">มิถุนายน</option> <option value="กรกฎาคม">กรกฎาคม</option> <option value="สิงหาคม">สิงหาคม</option> <option value="กันยายน">กันยายน</option> <option value="ตุลาคม">ตุลาคม</option> <option value="พฤศจิกายน">พฤศจิกายน</option> <option value="ธันวาคม">ธันวาคม</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">📅 พ.ศ. เกิด <span class="text-red-500">*</span></label> <input type="number" name="birthYear" min="2400" max="2570" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="พ.ศ.">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">🎂 อายุ (ปี) <span class="text-red-500">*</span></label> <input type="number" name="age" min="0" max="150" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="อายุ">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">⚖️ น้ำหนัก (กก.) <span class="text-red-500">*</span></label> <input type="number" name="weight" step="0.1" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="น้ำหนัก">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">📏 ส่วนสูง (ซม.) <span class="text-red-500">*</span></label> <input type="number" name="height" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="ส่วนสูง">
+        </div>
+        <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-2">🏠 ที่อยู่ <span class="text-red-500">*</span></label>
+         <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><input type="text" name="houseNo" required class="px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="บ้านเลขที่"> <input type="text" name="moo" class="px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="หมู่ที่"> <input type="text" name="tambon" required class="px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="ตำบล"> <input type="text" name="amphoe" required class="px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="อำเภอ">
+         </div>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">🗺️ จังหวัด <span class="text-red-500">*</span></label> <input type="text" name="province" required class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="จังหวัด">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">📞 เบอร์โทรศัพท์ <span class="text-red-500">*</span></label> <input type="tel" name="phone" required pattern="[0-9]{9,10}" class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="0XX-XXX-XXXX">
+        </div>
+       </div>
+      </div><!-- Section 3: Guardian Information (for child courses) -->
+      <div id="guardianSection" class="bg-white rounded-2xl p-6 card-shadow animate-fade hidden">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">
+         3
+        </div>
+        <h2 class="text-lg font-semibold text-gray-800">ข้อมูลการศึกษาและผู้ปกครอง</h2><span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">สำหรับหลักสูตรเด็ก</span>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">🏫 ปัจจุบันกำลังศึกษาอยู่</label> <select name="studyStatus" class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all bg-white"> <option value="">เลือกสถานะ</option> <option value="กำลังศึกษา">กำลังศึกษา</option> <option value="ไม่ได้ศึกษา">ไม่ได้ศึกษา</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">📚 ระดับชั้น</label> <input type="text" name="gradeLevel" class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="เช่น ป.3, ม.1">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">👨‍👩‍👧 ชื่อ - สกุล ผู้ปกครอง</label> <input type="text" name="guardianName" class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="ชื่อ-นามสกุล ผู้ปกครอง">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-2">📱 เบอร์ติดต่อผู้ปกครอง</label> <input type="tel" name="guardianPhone" pattern="[0-9]{9,10}" class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all" placeholder="0XX-XXX-XXXX">
+        </div>
+       </div>
+      </div><!-- Section 4: Elderly Questions (for fall prevention course) -->
+      <div id="elderlySection" class="bg-white rounded-2xl p-6 card-shadow animate-fade hidden">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">
+         3
+        </div>
+        <h2 class="text-lg font-semibold text-gray-800">คำถามสำหรับหลักสูตรป้องกันการพลัดตกหกล้ม</h2><span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-full">ผู้สูงอายุ</span>
+       </div>
+       <div class="space-y-5"><!-- Question 5.1 -->
+        <div class="bg-gray-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">5.1 มีอายุ 60 ปี บริบูรณ์ขึ้นไป <span class="text-red-500">*</span></p>
+         <div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_1" value="ใช่" class="w-4 h-4 text-purple-600"> <span>ใช่</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_1" value="ไม่ใช่" class="w-4 h-4 text-purple-600"> <span>ไม่ใช่</span> </label>
+         </div>
+        </div><!-- Question 5.2 -->
+        <div class="bg-gray-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">5.2 เข้าใจและสื่อสารภาษาไทยได้ และปฏิบัติตามคำสั่งได้ <span class="text-red-500">*</span></p>
+         <div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_2" value="ใช่" class="w-4 h-4 text-purple-600"> <span>ใช่</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_2" value="ไม่ใช่" class="w-4 h-4 text-purple-600"> <span>ไม่ใช่</span> </label>
+         </div>
+        </div><!-- Question 5.3 -->
+        <div class="bg-gray-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">5.3 สามารถเดินได้เองอย่างอิสระ ไม่ใช้เครื่องช่วยเดิน <span class="text-red-500">*</span></p>
+         <div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_3" value="ใช่" class="w-4 h-4 text-purple-600"> <span>ใช่</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_3" value="ไม่ใช่" class="w-4 h-4 text-purple-600"> <span>ไม่ใช่</span> </label>
+         </div>
+        </div><!-- Question 5.4 -->
+        <div class="bg-gray-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">5.4 โรคประจำตัว (โรคหัวใจ, โรคหลอดเลือดสมอง, โรคกล้ามเนื้ออ่อนแรง, โรคสมองเสื่อม) <span class="text-red-500">*</span></p>
+         <div class="space-y-3">
+          <div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_4" value="ไม่มี" class="w-4 h-4 text-purple-600" onchange="toggleDiseaseInput(false)"> <span>ไม่มี</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_4" value="มี" class="w-4 h-4 text-purple-600" onchange="toggleDiseaseInput(true)"> <span>มี (ระบุโรค)</span> </label>
+          </div><input type="text" name="q5_4_detail" id="diseaseInput" class="w-full px-4 py-3 border border-purple-200 rounded-xl input-focus focus:border-purple-500 focus:outline-none transition-all hidden" placeholder="ระบุโรคประจำตัว">
+         </div>
+        </div><!-- Question 5.5 -->
+        <div class="bg-gray-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">5.5 มีประวัติกระดูกต้นขา หรือกระดูกขาหัก <span class="text-red-500">*</span></p>
+         <div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_5" value="มี" class="w-4 h-4 text-purple-600"> <span>มี</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_5" value="ไม่มี" class="w-4 h-4 text-purple-600"> <span>ไม่มี</span> </label>
+         </div>
+        </div><!-- Question 5.6 -->
+        <div class="bg-gray-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">5.6 เคยเข้าร่วมโครงการ การป้องกันการพลัดตก หกล้ม ในผู้สูงอายุ ปี 2567 <span class="text-red-500">*</span></p>
+         <div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_6" value="เคย" class="w-4 h-4 text-purple-600"> <span>เคย</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="q5_6" value="ไม่เคย" class="w-4 h-4 text-purple-600"> <span>ไม่เคย</span> </label>
+         </div>
+        </div>
+       </div>
+      </div><!-- Confirmation -->
+      <div class="bg-white rounded-2xl p-6 card-shadow animate-fade">
+       <div class="flex items-start gap-3"><input type="checkbox" name="confirmation" required id="confirmCheck" class="mt-1 w-5 h-5 rounded border-purple-300 text-purple-600 focus:ring-purple-500"> <label for="confirmCheck" class="text-gray-700 cursor-pointer"> ข้าพเจ้ายืนยันว่าข้อมูลดังกล่าวทั้งหมดของข้าพเจ้าเป็นความจริง ✅ </label>
+       </div>
+      </div><!-- Submit Button -->
+      <div class="flex justify-center"><button type="submit" id="submitBtn" class="btn-gradient text-white font-semibold py-4 px-12 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-3"> <span>📝</span> <span>ส่งใบสมัคร</span> </button>
+      </div>
+     </form><!-- Toast Notification -->
+     <div id="toast" class="fixed top-4 right-4 hidden z-50">
+      <div class="bg-white rounded-xl shadow-2xl p-4 max-w-sm border-l-4 border-green-500">
+       <div class="flex items-center gap-3"><span class="text-2xl" id="toastIcon">✅</span>
+        <div>
+         <p class="font-semibold text-gray-800" id="toastTitle">สำเร็จ!</p>
+         <p class="text-sm text-gray-600" id="toastMessage">ส่งข้อมูลเรียบร้อยแล้ว</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main><!-- Footer -->
+   <footer class="bg-white/80 backdrop-blur-sm border-t border-purple-100 py-4">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+     
+     <p class="text-xs text-purple-400 mt-1">🏫 โรงเรียนสบเตี๊ยะ - เพราะความปลอดภัยคือสิ่งสำคัญ</p>
+     <p id="footer-text" class="text-sm text-gray-600">Copyright © Soptia Safety School 3S</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            header_title: 'ระบบบันทึกสมัครเรียนโรงเรียนสบเตี๊ยะ',
+            footer_text: 'Copyright © Soptia Safety School 3S'
+        };
+
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz88V2vcPx2vOK6iYiAVYhB__f6ApZZDTxr8VFau_tY30kwkTrnEOgTe2wulSp1Wi1S/exec';
+
+        // Course type detection
+        const courseRadios = document.querySelectorAll('input[name="course"]');
+        const guardianSection = document.getElementById('guardianSection');
+        const elderlySection = document.getElementById('elderlySection');
+
+        courseRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                const type = this.dataset.type;
+                
+                // Hide all conditional sections first
+                guardianSection.classList.add('hidden');
+                elderlySection.classList.add('hidden');
+                
+                // Show appropriate section based on course type
+                if (type === 'child') {
+                    guardianSection.classList.remove('hidden');
+                    // Make guardian fields required for child courses
+                    document.querySelector('[name="guardianName"]').setAttribute('required', '');
+                    document.querySelector('[name="guardianPhone"]').setAttribute('required', '');
+                    // Remove required from elderly questions
+                    removeElderlyRequired();
+                } else if (type === 'elderly') {
+                    elderlySection.classList.remove('hidden');
+                    // Make elderly questions required
+                    addElderlyRequired();
+                    // Remove required from guardian fields
+                    document.querySelector('[name="guardianName"]').removeAttribute('required');
+                    document.querySelector('[name="guardianPhone"]').removeAttribute('required');
+                } else {
+                    // Adult course - remove all conditional requirements
+                    document.querySelector('[name="guardianName"]').removeAttribute('required');
+                    document.querySelector('[name="guardianPhone"]').removeAttribute('required');
+                    removeElderlyRequired();
+                }
+            });
+        });
+
+        function addElderlyRequired() {
+            ['q5_1', 'q5_2', 'q5_3', 'q5_4', 'q5_5', 'q5_6'].forEach(name => {
+                const radios = document.querySelectorAll(`input[name="${name}"]`);
+                radios.forEach(r => r.setAttribute('required', ''));
+            });
+        }
+
+        function removeElderlyRequired() {
+            ['q5_1', 'q5_2', 'q5_3', 'q5_4', 'q5_5', 'q5_6'].forEach(name => {
+                const radios = document.querySelectorAll(`input[name="${name}"]`);
+                radios.forEach(r => r.removeAttribute('required'));
+            });
+        }
+
+        function toggleDiseaseInput(show) {
+            const input = document.getElementById('diseaseInput');
+            if (show) {
+                input.classList.remove('hidden');
+                input.setAttribute('required', '');
+            } else {
+                input.classList.add('hidden');
+                input.removeAttribute('required');
+                input.value = '';
+            }
+        }
+
+        function showToast(title, message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastIcon.textContent = isSuccess ? '✅' : '❌';
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            toast.querySelector('div').classList.remove('border-green-500', 'border-red-500');
+            toast.querySelector('div').classList.add(isSuccess ? 'border-green-500' : 'border-red-500');
+            
+            toast.classList.remove('hidden');
+            toast.classList.add('toast');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="animate-spin">⏳</span> กำลังส่งข้อมูล...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(this);
+            const selectedCourse = document.querySelector('input[name="course"]:checked');
+            const courseType = selectedCourse ? selectedCourse.dataset.type : '';
+            
+            // Build data object
+            const data = {
+                timestamp: new Date().toLocaleString('th-TH'),
+                course: formData.get('course') || '',
+                courseType: courseType,
+                fullName: formData.get('fullName') || '',
+                birthDay: formData.get('birthDay') || '',
+                birthMonth: formData.get('birthMonth') || '',
+                birthYear: formData.get('birthYear') || '',
+                age: formData.get('age') || '',
+                weight: formData.get('weight') || '',
+                height: formData.get('height') || '',
+                houseNo: formData.get('houseNo') || '',
+                moo: formData.get('moo') || '',
+                tambon: formData.get('tambon') || '',
+                amphoe: formData.get('amphoe') || '',
+                province: formData.get('province') || '',
+                phone: formData.get('phone') || '',
+                // Guardian info (for child courses)
+                studyStatus: formData.get('studyStatus') || '',
+                gradeLevel: formData.get('gradeLevel') || '',
+                guardianName: formData.get('guardianName') || '',
+                guardianPhone: formData.get('guardianPhone') || '',
+                // Elderly questions (for fall prevention course)
+                q5_1: formData.get('q5_1') || '',
+                q5_2: formData.get('q5_2') || '',
+                q5_3: formData.get('q5_3') || '',
+                q5_4: formData.get('q5_4') || '',
+                q5_4_detail: formData.get('q5_4_detail') || '',
+                q5_5: formData.get('q5_5') || '',
+                q5_6: formData.get('q5_6') || ''
+            };
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                showToast('สำเร็จ! 🎉', 'ส่งใบสมัครเรียบร้อยแล้ว', true);
+                this.reset();
+                guardianSection.classList.add('hidden');
+                elderlySection.classList.add('hidden');
+                
+            } catch (error) {
+                showToast('เกิดข้อผิดพลาด', 'กรุณาลองใหม่อีกครั้ง', false);
+                console.error('Error:', error);
+            } finally {
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Element SDK initialization
+        async function onConfigChange(config) {
+            document.getElementById('header-title').textContent = config.header_title || defaultConfig.header_title;
+            document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['header_title', config.header_title || defaultConfig.header_title],
+                    ['footer_text', config.footer_text || defaultConfig.footer_text]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c0e43a6e3ac7322',t:'MTc2ODkwODg4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
